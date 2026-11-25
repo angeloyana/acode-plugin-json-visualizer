@@ -1,5 +1,19 @@
 ## Changelog
 
+### [v2.0.0] - 2026-11-26
+
+#### Added
+
+- Added search and expand/collapse functionality.
+
+#### Changed
+
+- Migrated to Wunderbaum for better json tree rendering.
+
+#### Fixed
+
+- Fixed parsing selected JSON from the selection menu in CodeMirror-based Acode.
+
 ### [v1.1.0] - 2024-04-16
 
 #### Added
@@ -15,7 +29,7 @@
 
 ### [v1.0.2] - 2024-04-13
 
-#### Changed
+#### Fixed
 
 - Fixed cannot parse some json source.
 

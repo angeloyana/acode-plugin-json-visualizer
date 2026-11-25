@@ -1,25 +1,27 @@
 # JSON Visualizer
 
-The JSON Visualizer is a plugin designed to simplify the navigation of complex JSON structures, making it an ideal tool for visualizing API responses, configuration files, and much more.
+![Version](https://img.shields.io/badge/version-2.0.0-blue)
 
-## 🚀 Features
+JSON Visualizer is a plugin that makes complex JSON structures easy to navigate. It's ideal for exploring API responses, configuration files, and any other JSON data.
 
-- **Multiple source:** Visualize JSON data from files, API responses, or directly within the code editor.
+## Features
 
-- **Index Path Copying:** Easily copy index paths for specific JSON elements.
+- **Multiple sources:** Visualize JSON from local files, API responses, or text selected directly in the code editor.
+- **Index path copying:** Copy the index path of any JSON element with a single action.
+- **Hierarchical view:** Browse data in a tree layout with collapsible nodes, so you can focus on the sections that matter.
+- **Search and navigation:** Search keys and values in the JSON tree, and expand or collapse branches together.
 
-- **Hierarchical Structure:** Uses hierarchical view and has collapsible JSON elements making it easier to navigate with.
+## Usage
 
-## 🛠 Usage
+There are two ways to visualize JSON data:
 
-There are 2 ways to visualize JSON data:
+1. **Code editor:** Select JSON text in the editor, then tap the JSON icon in the [selection menu](https://acode.app/plugin-docs/selection-menu) for instant visualization.
+2. **Command palette:** Open the command palette and run `JSON Visualizer` to load JSON from a file or an API response.
 
-1. **Code Editor:** Select JSON text within the code editor and click the `json icon` in the [selection menu](https://acode.app/plugin-docs/selection-menu) for instant visualization.
+## Settings
 
-2. **Command Palette:** Access the `JSON Visualizer` through the command palette to visualize JSON data from files and API responses.
-
-To configure JSON Visualizer settings, go to `Settings > Plugins > JSON Visualizer` Then, click the settings icon on the top-right corner.
+To configure the plugin, go to `Settings > Plugins > JSON Visualizer`, then tap the settings icon in the top-right corner.
 
 ## Limitations
 
-- Can only take the url of an api.
+- API responses can only be loaded by entering the API's URL. Custom headers, authentication, and request bodies are not supported.
