@@ -105,17 +105,28 @@
   color: inherit;
   font-family: inherit;
   font-size: 0.9rem;
-  overflow-x: hidden;
 }
 
+#json-visualizer .json-tree .wb-node-list {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Share the widest row's width while keeping Wunderbaum's vertical offsets. */
 #json-visualizer .json-tree .wb-node-list .wb-row {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: start;
+  width: auto;
   background: transparent;
   border: 0;
   border-bottom: 0.5px solid var(--border-color);
 }
 
 #json-visualizer .json-tree .wb-node-list .wb-row:hover {
-  background: rgba(0, 0, 0, 0.062745098);
+  --json-tree-hover-tint: rgba(0, 0, 0, 0.062745098);
+  background: var(--json-tree-hover-tint);
 }
 
 #json-visualizer .json-tree:focus-visible .wb-row.wb-focus {
@@ -124,18 +135,32 @@
 }
 
 #json-visualizer .json-tree .wb-node {
+  position: static;
   display: flex;
   align-items: center;
-  width: 100%;
   height: 100%;
+  overflow: visible;
   line-height: normal;
-  padding-inline-start: 0.5rem;
+  padding-inline: 0.5rem 0;
+}
+
+/* Wunderbaum sets inline widths to fit columns inside the viewport. */
+#json-visualizer .json-tree :is(.wb-node, .wb-title) {
+  width: auto !important;
 }
 
 #json-visualizer .json-tree .wb-title {
-  min-width: 0;
-  flex: 1 1 0;
+  flex: 1 0 auto;
   margin-inline-start: 0.25rem;
+}
+
+#json-visualizer .json-tree-value {
+  display: inline-block;
+  max-inline-size: min(40ch, 60vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
 }
 
 #json-visualizer .json-tree .wb-expander,
@@ -166,13 +191,16 @@
 }
 
 #json-visualizer .json-tree-options {
+  position: sticky;
+  inset-inline-end: 0;
+  z-index: 1;
   align-self: stretch;
   display: grid;
   place-items: center;
   flex: 0 0 2rem;
   padding: 0;
   border: 0;
-  background: transparent;
+  background: var(--secondary-color);
   color: #6b6b6b;
 }
 
@@ -183,6 +211,10 @@
 #json-visualizer .json-tree-options:focus-visible {
   outline: 1px solid currentColor;
   outline-offset: -2px;
+}
+
+#json-visualizer .json-tree .wb-row:hover .json-tree-options {
+  box-shadow: inset 0 0 0 2rem var(--json-tree-hover-tint);
 }
 
 #json-visualizer .json-tree .wb-row:hover .json-tree-options,

@@ -36,10 +36,14 @@ function renderStringValue(value: string) {
   const { urlColor, stringColor } = getSettings();
   const label = `"${value}"`;
   if (!urlValuePattern.test(value)) {
-    return <span style={{ color: stringColor }}>{label}</span>;
+    return (
+      <span className="json-tree-value" style={{ color: stringColor }}>
+        {label}
+      </span>
+    );
   }
 
-  const link = tag('a', { style: { color: urlColor } });
+  const link = tag('a', { className: 'json-tree-value', style: { color: urlColor } });
   link.textContent = label;
   link.setAttribute('href', value);
   return link;
