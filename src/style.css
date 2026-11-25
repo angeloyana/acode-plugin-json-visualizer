@@ -1,0 +1,102 @@
+#json-visualizer .json-tree {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.9rem;
+  overflow-x: hidden;
+}
+
+#json-visualizer .json-tree .wb-node-list .wb-row {
+  background: transparent;
+  border: 0;
+  border-bottom: 0.5px solid var(--border-color);
+}
+
+#json-visualizer .json-tree .wb-node-list .wb-row:hover {
+  background: rgba(0, 0, 0, 0.062745098);
+}
+
+#json-visualizer .json-tree:focus-visible .wb-row.wb-focus {
+  outline: 1px solid var(--primary-text-color);
+  outline-offset: -1px;
+}
+
+#json-visualizer .json-tree .wb-node {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  line-height: normal;
+  padding-inline-start: 0.5rem;
+}
+
+#json-visualizer .json-tree .wb-title {
+  min-width: 0;
+  flex: 1 1 0;
+  margin-inline-start: 0.25rem;
+}
+
+#json-visualizer .json-tree .wb-expander,
+#json-visualizer .json-tree .wb-indent {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1rem;
+  padding: 0;
+  color: #6b6b6b;
+}
+
+#json-visualizer .json-tree .wb-expander svg {
+  width: 0.9rem;
+  pointer-events: none;
+}
+
+#json-visualizer .json-tree .wb-expanded > .wb-node > .wb-expander {
+  color: var(--primary-text-color);
+}
+
+#json-visualizer .json-tree .wb-expanded > .wb-node > .wb-expander svg {
+  transform: rotate(90deg);
+}
+
+#json-visualizer .json-tree .wb-row[aria-expanded] .wb-node,
+#json-visualizer .json-tree-options {
+  cursor: pointer;
+}
+
+#json-visualizer .json-tree-options {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #6b6b6b;
+}
+
+#json-visualizer .json-tree-options svg {
+  width: 0.9rem;
+}
+
+#json-visualizer .json-tree-options:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+}
+
+#json-visualizer .json-tree .wb-row:hover .json-tree-options,
+#json-visualizer .json-tree-options:focus-visible {
+  color: var(--primary-text-color);
+}
+
+#json-visualizer .json-tree .colon {
+  color: #6b6b6b;
+  margin-inline-end: 0.35rem;
+}
+
+#json-visualizer-selection-menu::before {
+  content: '\e93c';
+  font-family: file-icons;
+  color: inherit;
+}

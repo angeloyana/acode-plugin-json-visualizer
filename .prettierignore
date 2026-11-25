@@ -1,2 +1,4 @@
-package-lock.json
+pnpm-lock.yaml
 dist/
+esbuild.config.mjs
+pack-zip.js
