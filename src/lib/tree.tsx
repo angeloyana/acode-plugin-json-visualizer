@@ -1,18 +1,15 @@
 import { Wunderbaum } from 'wunderbaum';
+import { Icon } from './icon';
 import { getSettings } from './settings';
+import { attachTreeToolbar } from './tree-toolbar';
 import type { JSONTreeNode, JSONValue } from '../types/json';
 
 const { clipboard } = cordova.plugins;
 const select = acode.require('select');
 let tree: Wunderbaum | undefined;
+let removeToolbar: (() => void) | undefined;
 
 const urlValuePattern = /^https?:\/\/[^\s/$.?#].[^\s]*$/;
-
-// Wunderbaum's default Bootstrap icons, inlined for offline use.
-const chevron =
-  '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg>';
-const moreIcon =
-  '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>';
 
 function treeNodes(
   container: JSONValue[] | Record<string, JSONValue>,
@@ -62,10 +59,21 @@ export function visualizeJSON(page: Acode.WCPage, json: JSONValue) {
   const source =
     json !== null && typeof json === 'object' ? treeNodes(json) : [{ title: '', value: json }];
   const element = tag('div', { className: 'json-tree' });
+  const toolbar = <div className="json-tree-toolbar" />;
+  const expander = (
+    <i className="wb-expander" aria-hidden="true">
+      <Icon name="chevronRight" />
+    </i>
+  ).outerHTML;
 
-  tree?.destroy();
+  destroyTree();
   page.innerHTML = '';
-  page.append(element);
+  page.appendBody(
+    <div className="json-tree-content">
+      {toolbar}
+      {element}
+    </div>
+  );
   page.show();
 
   tree = new Wunderbaum({
@@ -75,8 +83,8 @@ export function visualizeJSON(page: Acode.WCPage, json: JSONValue) {
     icon: false,
     iconMap: {
       ...Wunderbaum.iconMaps.bootstrap,
-      expanderCollapsed: `<i class="wb-expander" aria-hidden="true">${chevron}</i>`,
-      expanderExpanded: `<i class="wb-expander" aria-hidden="true">${chevron}</i>`,
+      expanderCollapsed: expander,
+      expanderExpanded: expander,
     },
     emptyChildListExpandable: true,
     scrollIntoViewOnExpandClick: false,
@@ -112,19 +120,23 @@ export function visualizeJSON(page: Acode.WCPage, json: JSONValue) {
       }
 
       if (isNew) {
-        const options = document.createElement('button');
-        options.className = 'json-tree-options';
-        options.type = 'button';
-        options.setAttribute('aria-label', 'Options');
-        options.innerHTML = moreIcon;
-        options.onclick = (event) => {
-          event.stopPropagation();
-          void showCopyOptions(value, path);
-        };
-        nodeElem.append(options);
+        nodeElem.append(
+          <button
+            className="json-tree-options"
+            type="button"
+            aria-label="Options"
+            onclick={(event) => {
+              event.stopPropagation();
+              void showCopyOptions(value, path);
+            }}
+          >
+            <Icon name="more" />
+          </button>
+        );
       }
     },
   });
+  removeToolbar = attachTreeToolbar(tree, toolbar);
 }
 
 async function showCopyOptions(value: JSONValue, path?: string) {
@@ -152,6 +164,8 @@ async function showCopyOptions(value: JSONValue, path?: string) {
 }
 
 export function destroyTree() {
+  removeToolbar?.();
+  removeToolbar = undefined;
   tree?.destroy();
   tree = undefined;
 }

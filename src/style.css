@@ -1,4 +1,104 @@
+#json-visualizer .json-tree-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+#json-visualizer .json-tree-toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.5rem 0.5rem;
+  border-bottom: 0.5px solid var(--border-color);
+  color: var(--primary-text-color);
+}
+
+#json-visualizer .json-tree-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+#json-visualizer .json-tree-search input,
+#json-visualizer .json-tree-toggle {
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+#json-visualizer .json-tree-search input {
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  padding-inline: 1rem 2.75rem;
+  appearance: none;
+}
+
+#json-visualizer .json-tree-search input:focus {
+  border-color: var(--active-color);
+  outline: none;
+}
+
+#json-visualizer .json-tree-search input:placeholder-shown {
+  padding-inline-end: 1rem;
+}
+
+#json-visualizer .json-tree-search input::placeholder {
+  color: inherit;
+  opacity: 0.8;
+}
+
+#json-visualizer .json-tree-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+#json-visualizer .json-tree-toggle,
+#json-visualizer .json-tree-clear {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+#json-visualizer .json-tree-toggle:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#json-visualizer .json-tree-clear {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+#json-visualizer .json-tree-clear[hidden] {
+  display: none;
+}
+
+#json-visualizer .json-tree-toolbar button svg {
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+}
+
+#json-visualizer .json-tree-toolbar button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+}
+
 #json-visualizer .json-tree {
+  flex: 1 1 0;
+  min-height: 0;
   background: transparent;
   border: none;
   border-radius: 0;
