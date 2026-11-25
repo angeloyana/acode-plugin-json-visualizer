@@ -10,7 +10,7 @@ interface Cordova {
 
 declare namespace Acode {
   interface EditorLike {
-    getSelectedText(): string;
+    getSelectedText?(): string;
   }
 
   interface SelectionMenu {

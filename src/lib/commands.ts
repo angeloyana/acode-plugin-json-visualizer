@@ -26,6 +26,7 @@ export function registerCommand(visualize: (json: JSONValue) => void) {
       const rawJSON = await fs(source).readFile('utf-8');
       visualize(JSON5.parse<JSONValue>(rawJSON));
     } catch (err) {
+      console.error(err);
       toast('Invalid source!');
     }
   };

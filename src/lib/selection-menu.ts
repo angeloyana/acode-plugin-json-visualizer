@@ -7,8 +7,17 @@ export function registerSelectionMenu(visualize: (json: JSONValue) => void) {
     if (!editor) return;
 
     try {
-      visualize(JSON5.parse<JSONValue>(editor.getSelectedText()));
+      let selectedText;
+      if (editorManager.isCodeMirror) {
+        const { doc, selection } = editor.state;
+        const range = selection?.main;
+        selectedText = range && doc.sliceString?.(range.from, range.to);
+      } else {
+        selectedText = editor.getSelectedText?.();
+      }
+      visualize(JSON5.parse<JSONValue>(selectedText ?? ''));
     } catch (err) {
+      console.error(err);
       toast('Invalid json!');
     }
   };
