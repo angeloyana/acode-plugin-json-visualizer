@@ -2,7 +2,7 @@
   "id": "acode.plugin.json_visualizer",
   "name": "JSON Visualizer",
   "main": "main.js",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "license": "MIT",
   "keywords": ["json", "visualizer"],
   "readme": "readme.md",

@@ -1,5 +1,11 @@
 ## Changelog
 
+### [v2.2.0]
+
+#### Added
+
+- Added `Copy type` to generate type definitions from a JSON value or the entire document and copy them to the clipboard.
+
 ### [v2.1.0]
 
 #### Added
