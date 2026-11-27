@@ -6,8 +6,17 @@ import { getSettings } from './settings';
 import { attachTreeToolbar } from './tree-toolbar';
 import { copyText } from './utils';
 import type { JSONTreeNode, JSONValue } from '../types/json';
+import {
+  defaultTargetLanguages,
+  InputData,
+  isLanguageName,
+  jsonInputForTargetLanguage,
+  quicktype,
+} from 'quicktype-core';
 
 const select = acode.require('select');
+const prompt = acode.require('prompt');
+
 let tree: Wunderbaum | undefined;
 let removeToolbar: (() => void) | undefined;
 
@@ -148,6 +157,7 @@ async function showActions(value: JSONValue, path?: string) {
   const options = [
     ['copy-value', 'Copy value'],
     ['copy-as', 'Copy as'],
+    ['copy-type', 'Copy type'],
   ];
   if (path) {
     options.unshift(['copy-path', 'Copy path']);
@@ -155,29 +165,68 @@ async function showActions(value: JSONValue, path?: string) {
 
   const choice = await select('Options', options);
 
-  if (choice === 'copy-path') {
-    copyText(path!);
-  } else if (choice === 'copy-value') {
-    if (value !== null && typeof value === 'object') {
-      const settings = getSettings();
-      const indent = Array.isArray(value) ? settings.copyArrayIndent : settings.copyObjectIndent;
-      copyText(JSON.stringify(value, null, indent));
-    } else {
-      copyText(String(value));
-    }
-  } else {
-    const formats = getConversionFormats(value);
-    const copyAsOptions = formats.map((format) => [format.id, `Copy as ${format.label}`]);
-    const choice = await select('Copy As', copyAsOptions);
+  switch (choice) {
+    case 'copy-path':
+      copyText(path!);
+      break;
 
-    const format = formats.find((f) => f.id === choice);
-    if (!format) return;
-    try {
-      copyText(convertJson(value, format.id));
-    } catch (err) {
-      console.error(err);
-      toast(err instanceof ConversionError ? err.message : `Could not copy as ${format.label}`);
-    }
+    case 'copy-as':
+      const formats = getConversionFormats(value);
+      const copyAsOptions = formats.map((format) => [format.id, `Copy as ${format.label}`]);
+      const pickedFormat = await select('Copy As', copyAsOptions);
+
+      const format = formats.find((f) => f.id === pickedFormat);
+      if (!format) return;
+      try {
+        copyText(convertJson(value, format.id));
+      } catch (err) {
+        console.error(err);
+        toast(err instanceof ConversionError ? err.message : `Could not copy as ${format.label}`);
+      }
+      break;
+
+    case 'copy-type':
+      const pickedModelType = await select(
+        'Copy Type',
+        defaultTargetLanguages.map(({ displayName, name }) => [name, displayName])
+      );
+      if (!isLanguageName(pickedModelType)) return;
+      const typeName = await prompt('Type Name', '', 'text', {
+        placeholder: 'e.g. Person',
+        required: true,
+      });
+      if (typeName === null) return;
+
+      try {
+        const jsonInput = jsonInputForTargetLanguage(pickedModelType);
+        await jsonInput.addSource({
+          name: typeName,
+          samples: [JSON.stringify(value)],
+        });
+
+        const inputData = new InputData();
+        inputData.addInput(jsonInput);
+
+        const { lines } = await quicktype({
+          inputData,
+          lang: pickedModelType,
+        });
+        copyText(lines.join('\n'));
+      } catch (err) {
+        console.error(err);
+        toast('Could not copy type');
+      }
+      break;
+
+    case 'copy-value':
+      if (value !== null && typeof value === 'object') {
+        const settings = getSettings();
+        const indent = Array.isArray(value) ? settings.copyArrayIndent : settings.copyObjectIndent;
+        copyText(JSON.stringify(value, null, indent));
+      } else {
+        copyText(String(value));
+      }
+      break;
   }
 }
 
