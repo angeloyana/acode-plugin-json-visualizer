@@ -1,6 +1,6 @@
 {
   "name": "acode-plugin-json-visualizer",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -20,7 +20,9 @@
   },
   "dependencies": {
     "json5": "^2.2.3",
-    "wunderbaum": "^0.15.0"
+    "smol-toml": "^1.9.1",
+    "wunderbaum": "^0.15.0",
+    "yaml": "^2.9.1"
   },
   "packageManager": "pnpm@12.18.0",
   "engines": {

@@ -1,5 +1,12 @@
 ## Changelog
 
+### [v2.1.0]
+
+#### Added
+
+- Added `Copy as` for YAML, TOML, CSV, URL query strings, `.env`, and Python.
+- Added a `Root` row for copying or exporting the entire document.
+
 ### [v2.0.0] - 2026-11-26
 
 #### Added

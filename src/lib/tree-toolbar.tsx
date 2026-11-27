@@ -1,5 +1,5 @@
 import type { Wunderbaum } from 'wunderbaum';
-import type { JSONValue } from '../types/json';
+import type { JSONTreeNode } from '../types/json';
 import { Icon } from './icon';
 import { WunderbaumNode } from '../types/wunderbaum';
 
@@ -93,10 +93,10 @@ export function attachTreeToolbar(tree: Wunderbaum, toolbar: HTMLElement) {
       const matches = new Set<WunderbaumNode>();
       tree.filterNodes(
         (node) => {
-          const value = node.data.value as JSONValue;
+          const { path, value } = node.data as Pick<JSONTreeNode, 'path' | 'value'>;
           const scalar = value === null || typeof value !== 'object';
           if (
-            !node.title.toLowerCase().includes(query) &&
+            (path === undefined || !node.title.toLowerCase().includes(query)) &&
             !(scalar && String(value).toLowerCase().includes(query))
           ) {
             return false;

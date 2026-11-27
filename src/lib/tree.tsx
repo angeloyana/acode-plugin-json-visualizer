@@ -1,10 +1,12 @@
 import { Wunderbaum } from 'wunderbaum';
+import { convertJson, getConversionFormats } from './converter';
+import { ConversionError } from './errors';
 import { Icon } from './icon';
 import { getSettings } from './settings';
 import { attachTreeToolbar } from './tree-toolbar';
+import { copyText } from './utils';
 import type { JSONTreeNode, JSONValue } from '../types/json';
 
-const { clipboard } = cordova.plugins;
 const select = acode.require('select');
 let tree: Wunderbaum | undefined;
 let removeToolbar: (() => void) | undefined;
@@ -25,11 +27,6 @@ function treeNodes(
       children: value !== null && typeof value === 'object' ? treeNodes(value, path) : undefined,
     };
   });
-}
-
-function copyText(text: string) {
-  const onCopy = () => toast(strings['copied to clipboard']);
-  clipboard.copy(text, onCopy);
 }
 
 function renderStringValue(value: string) {
@@ -60,8 +57,15 @@ function getValueColor(value: Exclude<JSONValue, string>) {
 }
 
 export function visualizeJSON(page: Acode.WCPage, json: JSONValue) {
-  const source =
-    json !== null && typeof json === 'object' ? treeNodes(json) : [{ title: '', value: json }];
+  const children = json !== null && typeof json === 'object' ? treeNodes(json) : [];
+  const source = [
+    {
+      title: 'Root',
+      value: json,
+      children: children.length ? children : undefined,
+      expanded: children.length > 0,
+    },
+  ];
   const element = tag('div', { className: 'json-tree' });
   const toolbar = <div className="json-tree-toolbar" />;
   const expander = (
@@ -105,10 +109,7 @@ export function visualizeJSON(page: Acode.WCPage, json: JSONValue) {
     render: ({ node, nodeElem, isNew }) => {
       const { path, value } = node.data as Pick<JSONTreeNode, 'path' | 'value'>;
       const title = nodeElem.querySelector('.wb-title')!;
-      title.replaceChildren();
-      if (path !== undefined) {
-        title.append(node.title, <span className="colon">:</span>);
-      }
+      title.replaceChildren(node.title, <span className="colon">:</span>);
       if (typeof value === 'string') {
         title.append(renderStringValue(value));
       } else {
@@ -128,10 +129,10 @@ export function visualizeJSON(page: Acode.WCPage, json: JSONValue) {
           <button
             className="json-tree-options"
             type="button"
-            aria-label="Options"
+            aria-label={path === undefined ? 'Root options' : 'Options'}
             onclick={(event) => {
               event.stopPropagation();
-              void showCopyOptions(value, path);
+              void showActions(value, path);
             }}
           >
             <Icon name="more" />
@@ -143,26 +144,39 @@ export function visualizeJSON(page: Acode.WCPage, json: JSONValue) {
   removeToolbar = attachTreeToolbar(tree, toolbar);
 }
 
-async function showCopyOptions(value: JSONValue, path?: string) {
-  const pickedOption = await select(
-    'Options',
-    path === undefined
-      ? [['value', 'Copy value']]
-      : [
-          ['path', 'Copy path'],
-          ['value', 'Copy value'],
-        ]
-  );
+async function showActions(value: JSONValue, path?: string) {
+  const options = [
+    ['copy-value', 'Copy value'],
+    ['copy-as', 'Copy as'],
+  ];
+  if (path) {
+    options.unshift(['copy-path', 'Copy path']);
+  }
 
-  if (pickedOption === 'path' && path !== undefined) {
-    copyText(path);
-  } else if (pickedOption === 'value') {
+  const choice = await select('Options', options);
+
+  if (choice === 'copy-path') {
+    copyText(path!);
+  } else if (choice === 'copy-value') {
     if (value !== null && typeof value === 'object') {
       const settings = getSettings();
       const indent = Array.isArray(value) ? settings.copyArrayIndent : settings.copyObjectIndent;
       copyText(JSON.stringify(value, null, indent));
     } else {
       copyText(String(value));
+    }
+  } else {
+    const formats = getConversionFormats(value);
+    const copyAsOptions = formats.map((format) => [format.id, `Copy as ${format.label}`]);
+    const choice = await select('Copy As', copyAsOptions);
+
+    const format = formats.find((f) => f.id === choice);
+    if (!format) return;
+    try {
+      copyText(convertJson(value, format.id));
+    } catch (err) {
+      console.error(err);
+      toast(err instanceof ConversionError ? err.message : `Could not copy as ${format.label}`);
     }
   }
 }

@@ -1,6 +1,6 @@
 # JSON Visualizer
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![Version](https://img.shields.io/badge/version-2.1.0-blue)
 
 JSON Visualizer is a plugin that makes complex JSON structures easy to navigate. It's ideal for exploring API responses, configuration files, and any other JSON data.
 
@@ -10,6 +10,13 @@ JSON Visualizer is a plugin that makes complex JSON structures easy to navigate.
 - **Index path copying:** Copy the index path of any JSON element with a single action.
 - **Hierarchical view:** Browse data in a tree layout with collapsible nodes, so you can focus on the sections that matter.
 - **Search and navigation:** Search keys and values in the JSON tree, and expand or collapse branches together.
+- **Copy as:** Export a value or the entire document to the clipboard as:
+  - YAML
+  - TOML
+  - CSV
+  - URL query string
+  - dotenv
+  - Python
 
 ## Usage
 

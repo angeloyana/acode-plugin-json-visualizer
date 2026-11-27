@@ -169,9 +169,15 @@ importers:
       json5:
         specifier: ^2.2.3
         version: 2.2.3
+      smol-toml:
+        specifier: ^1.9.1
+        version: 1.9.1
       wunderbaum:
         specifier: ^0.15.0
         version: 0.15.0
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
     devDependencies:
       acode-plugin-types:
         specifier: ^1.12.9
@@ -437,6 +443,10 @@ packages:
   setimmediate@1.0.5:
     resolution: {integrity: sha512-MATJdZp8sLqDl/68LfQmbP8zKPLQNV6BIZoIgrscFDQ+RsvK/BxeDQOgyxKKoh0y/8h3BqVFnCqQ/gd+reiIXA==}
 
+  smol-toml@1.9.1:
+    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
+    engines: {node: '>= 18'}
+
   string_decoder@1.1.1:
     resolution: {integrity: sha512-n/ShnvDi6FHbbVfviro+WojiFzv+s8MPMHBczVePfUpDJLwoLT0ht1l4YwBCbi8pJAveEEdnkHyPyTP/mzRfwg==}
 
@@ -456,6 +466,11 @@ packages:
 
   wunderbaum@0.15.0:
     resolution: {integrity: sha512-IP7QVibEkmUtA4Gp3F4iMnmmWOVAkViPPnqsg5+PG4kw3YN5WFpyYstFeTueIWvOCbkMEdMH5CZkz9GlZoFsJA==}
+
+  yaml@2.9.1:
+    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
 
 snapshots:
 
@@ -681,6 +696,8 @@ snapshots:
 
   setimmediate@1.0.5: {}
 
+  smol-toml@1.9.1: {}
+
   string_decoder@1.1.1:
     dependencies:
       safe-buffer: 5.1.2
@@ -694,3 +711,5 @@ snapshots:
   w3c-keyname@2.2.8: {}
 
   wunderbaum@0.15.0: {}
+
+  yaml@2.9.1: {}
