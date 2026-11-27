@@ -24,10 +24,10 @@ function formatValue(value: JSONValue): string {
 export function stringify(value: JSONValue): string {
   if (!supports(value)) throw new ConversionError('.env requires an object');
 
-  return Object.entries(value)
-    .map(([key, field]) => {
-      if (!variableName.test(key)) throw new ConversionError('Invalid .env variable name');
-      return `${key}=${formatValue(field)}`;
-    })
-    .join('\n');
+  let output = '';
+  for (const [key, field] of Object.entries(value)) {
+    if (!variableName.test(key)) throw new ConversionError('Invalid .env variable name');
+    output += `${key}=${formatValue(field)}\n`;
+  }
+  return output;
 }
